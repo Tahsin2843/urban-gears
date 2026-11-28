@@ -1,9 +1,10 @@
 import type { Product } from "@/types/product"
 
+
 export const products: Product[] = [
   {
     slug: "silicone-water-bottle",
-    name: "Foldabfle Water Bottle",
+    name: "Foldable Water Bottle",
     price: 450,
     description:
       "A soft, foldable silicone water bottle that is light, leak-resistant, and easy to carry. Squeeze it flat when empty and slip it into your bag.",
@@ -118,6 +119,109 @@ export const products: Product[] = [
       },
       { text: "When empty, fold it flat and put it in your bag." },
     ],
+
+    reviews: [
+  {
+    id: 1,
+    name: "minhajpatwary229",
+    rating: 5,
+    text: "bottle er quality valo motamutii, Ami eii same bottle arek platform theke niye chii. oita best ... kintu eii bottle ta ase mota moti",
+    source: "External marketplace"
+  },
+  {
+    id: 2,
+    name: "Md. Rashidul Bari",
+    rating: 4,
+    text: "A very nice product. It's portable and comfortable to hold. It would have been nice to have the option of choosing a color.",
+    source: "External marketplace"
+  },
+  {
+    id: 3,
+    name: "1***1",
+    rating: 5,
+    text: "product টা খুব ভালো। কালারটাও খুব সুন্দর। ছবিতে যা ছিল তা একদম একি রকম product পেয়েছি।",
+    source: "External marketplace"
+  },
+  {
+    id: 4,
+    name: "External buyer",
+    rating: 5,
+    text: "It's a nice and very handy item for travelers and people who want to save space.",
+    source: "External marketplace"
+  },
+  {
+    id: 5,
+    name: "Muhammad Talha",
+    date: "25 Apr 2026",
+    verified: true,
+    rating: 5,
+    text: "অসাধারণ একটা প্রোডাক্ট, ভ্যালু ফর মানি। সবাই চোখ বন্ধ করে নিতে পারেন",
+    source: "External marketplace"
+  },
+  {
+    id: 6,
+    name: "Mohammad",
+    date: "19 Feb 2026",
+    verified: true,
+    rating: 4,
+    text: "Nice, Stylish, Children likes it. But no mark of food grade.",
+    source: "External marketplace"
+  },
+  {
+    id: 7,
+    name: "I***e",
+    date: "15 Feb 2026",
+    verified: true,
+    rating: 5,
+    text: "Khob e vlo . Sobai nite paren . Amr kase khub vlo lagse .",
+    source: "External marketplace"
+  },
+  {
+    id: 8,
+    name: "R***a",
+    date: "20 Mar 2026",
+    verified: true,
+    rating: 5,
+    text: "I'm satisfied with the purchase. good quality.",
+    source: "External marketplace"
+  },
+  {
+    id: 9,
+    name: "S***D",
+    date: "05 Oct 2026",
+    verified: true,
+    rating: 5,
+    text: "Great item, Shiped on time.. all good thanks.",
+    source: "External marketplace"
+  },
+  {
+    id: 10,
+    name: "A***k",
+    date: "19 Aug 2026",
+    verified: true,
+    rating: 4,
+    text: "ok good can bay this prrodak. jast ok tipe",
+    source: "External marketplace"
+  },
+  {
+    id: 11,
+    name: "Al Mahmud",
+    date: "23 Feb 2026",
+    verified: true,
+    rating: 5,
+    text: "very useful product. recommend. thanks",
+    source: "External marketplace"
+  },
+  {
+    id: 12,
+    name: "iftakar ifty",
+    date: "13 Jul 2026",
+    verified: true,
+    rating: 5,
+    text: "Joss item dekhte sundor and unique akdom",
+    source: "External marketplace"
+  }
+]
   },
 ]
 
@@ -125,3 +229,5 @@ export const getProduct = (slug: string) =>
   products.find((p) => p.slug === slug)
 
 export const getFeatured = () => products.filter((p) => p.featured)
+
+ 

@@ -1,3 +1,13 @@
+
+export type ProductReview = {
+  id: number
+  name: string
+  text: string
+  date?: string
+  verified?: boolean
+  source: string
+  rating?: number
+}
 export type Product = {
   slug: string // used in the URL: /products/[slug]
   name: string
@@ -21,4 +31,7 @@ export type Product = {
   steps?: { text: string; image?: string }[]
   faqs?: { q: string; a: string }[]
   guarantee?: string
+  reviews?: ProductReview[]
 }
+
+ 

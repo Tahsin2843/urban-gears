@@ -8,6 +8,8 @@ import InfoAccordion from "@/components/product/InfoAccordion"
 import ReasonBlocks from "@/components/product/ReasonBlock"
 import AnnouncementBar from "@/components/layout/AnnouncementBar"
 import ProductSections from "@/components/product/ProductSections"
+import ProductRating from "@/components/product/ProductRating"
+import ProductReviews from "@/components/product/ProductReviews"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -37,6 +39,8 @@ export default async function ProductPage({ params }: Props) {
         <ProductGallery images={product.images} name={product.name} />
 
         <div className="space-y-5 px-4 py-5 md:p-0">
+          <ProductRating reviews={product.reviews} />
+
           <h1 className="font-display mb-2 text-3xl font-bold md:text-3xl">
             {product.name}
           </h1>
@@ -93,6 +97,7 @@ export default async function ProductPage({ params }: Props) {
 
       <ReasonBlocks product={product} />
       <ProductSections product={product} />
+      <ProductReviews reviews={product.reviews ?? []} />
 
       {/* space so the mobile order bar doesn't cover the footer */}
       <div className="h-20 md:hidden" />
