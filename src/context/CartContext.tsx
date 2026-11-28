@@ -1,7 +1,12 @@
 
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 export type CartItem = {
   slug: string;
@@ -23,7 +28,33 @@ type CartContextType = {
 };
 
 const CartContext = createContext<CartContextType | null>(null);
+
 const KEY = "urban-gears-cart";
+const MAX_QTY = 10;
+
+const clampQty = (qty: number) => {
+  if (!Number.isFinite(qty)) return 1;
+
+  return Math.max(1, Math.min(MAX_QTY, Math.floor(qty)));
+};
+
+// Validate saved cart items
+function isValidCartItem(item: unknown): item is CartItem {
+  if (!item || typeof item !== "object") return false;
+
+  const value = item as Record<string, unknown>;
+
+  return (
+    typeof value.slug === "string" &&
+    typeof value.name === "string" &&
+    typeof value.price === "number" &&
+    Number.isFinite(value.price) &&
+    value.price >= 0 &&
+    typeof value.image === "string" &&
+    typeof value.qty === "number" &&
+    Number.isFinite(value.qty)
+  );
+}
 
 export function CartProvider({
   children,
@@ -33,46 +64,51 @@ export function CartProvider({
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
 
-  // Load saved cart
+  // Load cart from localStorage
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
 
       if (raw) {
-        const savedItems = JSON.parse(raw);
+        const savedItems: unknown = JSON.parse(raw);
 
         if (Array.isArray(savedItems)) {
-          setItems(
-            savedItems.map((item) => ({
+          const validItems = savedItems
+            .filter(isValidCartItem)
+            .map((item) => ({
               ...item,
               color:
                 typeof item.color === "string"
                   ? item.color
-                  : "Previously added (color not recorded)",
-            }))
-          );
+                  : "Unknown",
+              qty: clampQty(item.qty),
+            }));
+
+          setItems(validItems);
         }
       }
-    } catch {
-      console.error("Failed to load cart");
+    } catch (error) {
+      console.error("Failed to load cart:", error);
     }
 
     setReady(true);
   }, []);
 
-  // Save cart
+  // Save cart to localStorage
   useEffect(() => {
     if (!ready) return;
 
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
-    } catch {
-      console.error("Failed to save cart");
+    } catch (error) {
+      console.error("Failed to save cart:", error);
     }
   }, [items, ready]);
 
-  // Add item
-  const add: CartContextType["add"] = (item, qty = 1) =>
+  // Add item to cart
+  const add: CartContextType["add"] = (item, qty = 1) => {
+    const safeQty = clampQty(qty);
+
     setItems((prev) => {
       const found = prev.find(
         (i) => i.slug === item.slug && i.color === item.color
@@ -81,46 +117,47 @@ export function CartProvider({
       if (found) {
         return prev.map((i) =>
           i.slug === item.slug && i.color === item.color
-            ? { ...i, qty: Math.min(10, i.qty + qty) }
+            ? { ...i, qty: clampQty(i.qty + safeQty) }
             : i
         );
       }
 
-      return [
-        ...prev,
-        { ...item, qty: Math.max(1, Math.min(10, qty)) },
-      ];
+      return [...prev, { ...item, qty: safeQty }];
     });
+  };
 
   // Update quantity
   const setQty: CartContextType["setQty"] = (
     slug,
     color,
     qty
-  ) =>
+  ) => {
     setItems((prev) =>
-      prev.map((i) =>
-        i.slug === slug && i.color === color
-          ? { ...i, qty: Math.max(1, Math.min(10, qty)) }
-          : i
+      prev.map((item) =>
+        item.slug === slug && item.color === color
+          ? { ...item, qty: clampQty(qty) }
+          : item
       )
     );
+  };
 
-  // Remove specific color
-  const remove: CartContextType["remove"] = (slug, color) =>
+  // Remove item
+  const remove: CartContextType["remove"] = (slug, color) => {
     setItems((prev) =>
       prev.filter(
-        (i) => !(i.slug === slug && i.color === color)
+        (item) => !(item.slug === slug && item.color === color)
       )
     );
+  };
 
   // Clear cart
   const clear = () => setItems([]);
 
-  const count = items.reduce((n, i) => n + i.qty, 0);
+  // Cart calculations
+  const count = items.reduce((total, item) => total + item.qty, 0);
 
   const subtotal = items.reduce(
-    (n, i) => n + i.price * i.qty,
+    (total, item) => total + item.price * item.qty,
     0
   );
 
@@ -142,11 +179,11 @@ export function CartProvider({
 }
 
 export function useCart() {
-  const ctx = useContext(CartContext);
+  const context = useContext(CartContext);
 
-  if (!ctx) {
+  if (!context) {
     throw new Error("useCart must be used inside CartProvider");
   }
 
-  return ctx;
+  return context;
 }
