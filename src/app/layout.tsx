@@ -5,6 +5,13 @@ import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 import AnnouncementBar from "@/components/layout/AnnouncementBar"
 import { CartProvider } from "@/context/CartContext"
+import { Poppins } from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "700", "800", "900"],
+  variable: "--font-poppins",
+});
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
 const spaceGrotesk = Space_Grotesk({
@@ -23,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${spaceGrotesk.variable} ${poppins.variable} `}>
       <body className="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
         <CartProvider>
           <div className="sticky top-0 z-50">

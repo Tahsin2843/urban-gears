@@ -17,3 +17,38 @@
     #ff8552
   );
 }
+@keyframes reel-roll-load {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Identical keyframes under a different name, so hover can restart the animation */
+@keyframes reel-roll-hover {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.roll-reel {
+  animation: reel-roll-load 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--i) * 0.08s + 0.3s);
+}
+
+.logo-link:hover .roll-reel,
+.logo-link:focus-visible .roll-reel {
+  animation-name: reel-roll-hover;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-reel {
+    animation: none !important;
+  }
+}

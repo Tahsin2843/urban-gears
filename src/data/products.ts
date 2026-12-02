@@ -3,6 +3,165 @@ import type { Product } from "@/types/product"
 
 export const products: Product[] = [
   {
+    slug: "portable-handheld-fan",
+    name: "Portable Handheld Fan",
+    price: 0, // Replace with your actual selling price
+    description:
+      "A compact handheld fan designed to keep you comfortable on hot days. Its lightweight design, digital display, and portable size make it a convenient companion for everyday use, travel, and outdoor activities.",
+
+    images: [
+      "/images/products/portable-fan/1.webp",
+      "/images/products/portable-fan/2.jpg",
+      "/images/products/portable-fan/3.jpg",
+      "/images/products/portable-fan/4.jpg",
+      "/images/products/portable-fan/5.jpg",
+      "/images/products/portable-fan/6.jpg",
+    ],
+
+    inStock: true,
+    featured: true,
+
+    highlights: [
+      "Compact and lightweight design for everyday portability",
+      "Digital display for checking the fan's battery level",
+      "Comfortable handheld design for personal cooling",
+      "Convenient for travel, office, school, and outdoor use",
+    ],
+
+    infoSections: [
+      {
+        title: "What to expect?",
+        paragraphs: [
+          "Stay comfortable throughout the day with a compact handheld fan designed for everyday convenience. Its lightweight body makes it easy to carry wherever you go.",
+          "The fan features a circular air outlet, a comfortable handle, and a digital display that shows the battery level. Its portable design makes it suitable for use at home, at work, while travelling, or outdoors.",
+          "Keep it in your bag and take it out whenever you need a little extra comfort on a warm day.",
+        ],
+      },
+
+      {
+        title: "Frequently asked questions?",
+        qa: [
+          {
+            q: "Is this fan rechargeable?",
+            a: "The fan appears to have a rechargeable design. Please confirm the charging method and cable type with your supplier before publishing.",
+          },
+          {
+            q: "Does it have a battery display?",
+            a: "Yes, the product features a digital display that shows the battery percentage.",
+          },
+          {
+            q: "How long does the battery last?",
+            a: "[CONFIRM WITH SUPPLIER: Actual battery runtime and usage conditions.]",
+          },
+          {
+            q: "How many speed settings does it have?",
+            a: "[CONFIRM WITH SUPPLIER: Number of available speed settings.]",
+          },
+          {
+            q: "Is it suitable for travel?",
+            a: "Yes, its compact handheld design makes it convenient to carry in a bag for travel, commuting, and everyday activities.",
+          },
+          {
+            q: "Which colors are available?",
+            a: "[LIST YOUR ACTUAL AVAILABLE COLORS.]",
+          },
+          {
+            q: "Can I pay on delivery?",
+            a: "Yes. Cash on delivery is available all over Bangladesh. You pay when you receive your order.",
+          },
+          {
+            q: "Can I return or exchange it?",
+            a: "[ADD YOUR ACTUAL RETURN AND EXCHANGE POLICY.]",
+          },
+        ],
+      },
+
+      {
+        title: "Shipping information",
+        paragraphs: [
+          "We deliver all over Bangladesh. Delivery charge is ৳70 inside Dhaka and ৳120 outside Dhaka.",
+          "Delivery time: [CONFIRM YOUR ACTUAL DELIVERY TIME.]",
+          "After you place your order, we'll call you to confirm it before dispatch. You pay in cash when your fan arrives.",
+        ],
+      },
+    ],
+
+    reasonBlocks: [
+      {
+        title: "Stay cool wherever you go",
+        text:
+          "Enjoy a little extra comfort on warm days with a fan you can carry in your hand. Its compact design makes it convenient for everyday use, whether you're at home, at work, or outdoors.",
+        image: "/images/products/portable-handheld-fan/reason-1.jpeg",
+      },
+
+      {
+        title: "Small enough to take anywhere",
+        text:
+          "No need to rely only on a fan at home or in the office. Keep this compact fan in your bag and take it along when travelling, commuting, or spending time outdoors.",
+        image: "/images/products/portable-handheld-fan/reason-2.jpeg",
+      },
+
+      {
+        title: "See your battery level at a glance",
+        text:
+          "The built-in digital display lets you check the remaining battery percentage. Know your battery level before heading out and plan your charging accordingly.",
+        image: "/images/products/portable-handheld-fan/reason-3.jpeg",
+      },
+    ],
+
+    features: [
+      {
+        title: "Digital Display",
+        text:
+          "Check the remaining battery percentage directly on the fan's display.",
+        image: "/images/products/portable-handheld-fan/feature-1.jpeg",
+      },
+
+      {
+        title: "Compact & Lightweight",
+        text:
+          "Easy to hold and convenient to carry in your everyday bag.",
+        image: "/images/products/portable-handheld-fan/feature-2.jpeg",
+      },
+
+      {
+        icon: "❄️",
+        title: "Personal Cooling",
+        text:
+          "Enjoy a refreshing breeze whenever you need a little extra comfort.",
+      },
+
+      {
+        icon: "🔋",
+        title: "Rechargeable Design",
+        text:
+          "A convenient rechargeable fan for everyday use.",
+      },
+    ],
+
+    steps: [
+      {
+        text:
+          "Check the battery level on the digital display before use.",
+        image: "/images/products/portable-handheld-fan/step-1.jpeg",
+      },
+
+      {
+        text:
+          "Turn on the fan and select your preferred speed setting.",
+        image: "/images/products/portable-handheld-fan/step-2.jpeg",
+      },
+
+      {
+        text:
+          "Hold the fan comfortably and enjoy a refreshing breeze.",
+        image: "/images/products/portable-handheld-fan/step-3.jpeg",
+      },
+    ],
+
+    reviews: [],
+  },
+  {
     slug: "silicone-water-bottle",
     name: "Foldable Water Bottle",
     price: 449,
